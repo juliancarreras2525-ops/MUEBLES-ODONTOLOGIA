@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DentalFurniture - Muebles de Odontología Premium</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <i class="fas fa-tooth"></i>
+        <h1>DentalFurniture</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#" class="cart-icon" onclick="toggleCart(event)"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="hero">
+    <div class="hero-content">
+      <h2>Muebles Odontológicos de Calidad Premium</h2>
+      <p>Equipa tu consultorio dental con los mejores muebles del mercado</p>
+      <button class="btn btn-primary" onclick="document.getElementById('productos').scrollIntoView({behavior: 'smooth'})">Ver Catálogo</button>
+    </div>
+  </section>
+
+  <!-- Buscador -->
+  <section class="search-section">
+    <div class="container">
+      <input type="text" id="searchInput" class="search-bar" placeholder="Buscar productos..." onkeyup="filterProducts()">
+      <select id="categoryFilter" class="filter-select" onchange="filterProducts()">
+        <option value="">Todas las categorías</option>
+        <option value="sillones">Sillones Dentales</option>
+        <option value="auxiliares">Mesas Auxiliares</option>
+        <option value="taburetes">Taburetes</option>
+        <option value="cabezales">Cabezales</option>
+        <option value="accesorios">Accesorios</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Productos -->
+  <section id="productos" class="productos">
+    <div class="container">
+      <h2>Nuestros Productos</h2>
+      <div class="productos-grid" id="productosGrid">
+        <!-- Los productos se cargan aquí con JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Carrito Modal -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="toggleCart()">&times;</span>
+      <h2>Carrito de Compras</h2>
+      <div id="cartItems" class="cart-items">
+        <p>Tu carrito está vacío</p>
+      </div>
+      <div class="cart-total">
+        <h3>Total: $<span id="totalPrice">0.00</span></h3>
+      </div>
+      <button class="btn btn-primary" onclick="checkout()">Proceder al Pago</button>
+      <button class="btn btn-secondary" onclick="toggleCart()">Seguir Comprando</button>
+    </div>
+  </div>
+
+  <!-- Contacto -->
+  <section id="contacto" class="contacto">
+    <div class="container">
+      <h2>Contacto</h2>
+      <div class="contacto-grid">
+        <form id="contactForm" class="contacto-form">
+          <input type="text" placeholder="Tu Nombre" required>
+          <input type="email" placeholder="Tu Email" required>
+          <textarea placeholder="Tu Mensaje" rows="5" required></textarea>
+          <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+        </form>
+        <div class="contacto-info">
+          <h3>Información de Contacto</h3>
+          <p><i class="fas fa-phone"></i> +54 11 1234-5678</p>
+          <p><i class="fas fa-envelope"></i> info@dentalfurniture.com</p>
+          <p><i class="fas fa-map-marker-alt"></i> Buenos Aires, Argentina</p>
+          <div class="redes-sociales">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 DentalFurniture. Todos los derechos reservados.</p>
+      <p>Especialistas en muebles odontológicos de calidad</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
